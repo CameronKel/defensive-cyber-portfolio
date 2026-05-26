@@ -1,0 +1,32 @@
+# Evidence: Plaintext HTTP form submission capture
+
+Command used (target redacted to a generic example for portfolio):
+
+```
+curl -v -X POST http://example-council.wa.gov.au/report-pothole \
+  -d "name=Test&email=test@example.com&address=123+Test+St" \
+  --trace-ascii capture.log
+```
+
+Relevant captured headers (sanitised):
+
+```
+> POST /report-pothole HTTP/1.1
+> Host: example-council.wa.gov.au
+> User-Agent: curl/8.4.0
+> Accept: */*
+> Content-Length: 51
+> Content-Type: application/x-www-form-urlencoded
+>
+< HTTP/1.1 301 Moved Permanently
+< Location: https://example-council.wa.gov.au/report-pothole
+< Date: Mon, 25 May 2026 03:14:22 GMT
+```
+
+The redirect happens AFTER the request body has already left the client. The body — containing PII — has been transmitted in plaintext over the first hop.
+
+Verification that this is exploitable:
+- Captured with Wireshark on the same Wi-Fi (display filter: `http.request.method == POST`).
+- Body visible in cleartext in the "HTTP" dissector pane.
+
+Mitigation: HSTS preload with `includeSubDomains; preload`. This forces the browser to upgrade to HTTPS before sending. The site does not currently serve an HSTS header.

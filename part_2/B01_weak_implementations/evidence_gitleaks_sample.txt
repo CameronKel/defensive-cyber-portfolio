@@ -1,0 +1,32 @@
+# Evidence: Sample Gitleaks output (illustrative)
+
+Tool used: gitleaks v8.18 against a deliberately-seeded test repository.
+
+```
+{
+  "Description": "AWS Access Key",
+  "StartLine": 12,
+  "EndLine": 12,
+  "StartColumn": 22,
+  "EndColumn": 41,
+  "Match": "AKIAIOSFODNN7EXAMPLE",
+  "Secret": "AKIAIOSFODNN7EXAMPLE",
+  "File": "src/uploader.py",
+  "SymlinkFile": "",
+  "Commit": "e84a4f...",
+  "Entropy": 3.95,
+  "Author": "test",
+  "Email": "test@example.com",
+  "Date": "2024-03-12T08:14:01Z",
+  "Message": "wip: quick upload script",
+  "Tags": [],
+  "RuleID": "aws-access-token",
+  "Fingerprint": "src/uploader.py:aws-access-token:12"
+}
+```
+
+Note: `AKIAIOSFODNN7EXAMPLE` is the canonical AWS-documentation example key (not live).
+
+Key insight: a `git push --force` to rewrite history does NOT remove the secret. The blob remains addressable by its hash, GitHub's archive/event firehose has already indexed it, and within minutes of any real key being pushed, abuse logs typically show automated tooling testing the credential.
+
+GitHub's own published mitigation: enable push-protection (`Settings → Code security → Secret scanning → Push protection`). This blocks the push at the server side before the secret is ever committed.

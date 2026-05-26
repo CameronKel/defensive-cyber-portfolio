@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Safety for Uni Students — One Page You'll Actually Read</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    color: #111;
+    background: #fff;
+    line-height: 1.4;
+  }
+  .page {
+    width: 186mm;
+    min-height: 273mm;
+    padding: 0;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 28pt;
+    margin: 0 0 4mm 0;
+    line-height: 1.05;
+    letter-spacing: -0.5pt;
+  }
+  h1 .accent { color: #d0202d; }
+  .deck {
+    font-size: 11pt;
+    color: #555;
+    margin: 0 0 6mm 0;
+  }
+  .threats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin-bottom: 4mm;
+  }
+  .threat {
+    border-left: 4px solid;
+    padding: 2mm 3mm;
+    background: #fafafa;
+    page-break-inside: avoid;
+  }
+  .threat h2 { margin: 0 0 2mm 0; font-size: 12pt; }
+  .threat p  { margin: 1mm 0; font-size: 9.5pt; }
+  .threat strong { font-weight: 600; }
+
+  .c1 { border-color: #d0202d; } .c1 h2 { color: #d0202d; }
+  .c2 { border-color: #1f7a4d; } .c2 h2 { color: #1f7a4d; }
+  .c3 { border-color: #1668c1; } .c3 h2 { color: #1668c1; }
+  .c4 { border-color: #b8860b; } .c4 h2 { color: #b8860b; }
+  .c5 { border-color: #6a1b9a; } .c5 h2 { color: #6a1b9a; }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .footer {
+    margin-top: 4mm;
+    padding-top: 3mm;
+    border-top: 1px solid #ccc;
+    font-size: 9pt;
+    color: #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer .help {
+    max-width: 130mm;
+  }
+  .footer .help strong { color: #d0202d; }
+  .footer .cta {
+    text-align: right;
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Cyber Safety for Uni Students.<br><span class="accent">5 things that will actually save your stuff.</span></h1>
+  <p class="deck">Two-minute read. Pin it above your desk. Re-read it once a semester.</p>
+
+  <div class="threats">
+
+    <div class="threat c1">
+      <h2>1. Use passkeys, not passwords.</h2>
+      <p>Your uni login + Gmail are the keys to <strong>every other account</strong> (banks, Centrelink, MyGov, Steam). When passkeys are offered, turn them on — they cannot be phished. Start with Google, Microsoft, and GitHub.</p>
+      <p><strong>Right now:</strong> in your phone settings, search "passkeys" and follow the prompts.</p>
+    </div>
+
+    <div class="threat c2">
+      <h2>2. The library/exam phish.</h2>
+      <p>"Your library account is locked. Click here within 24 hours." It comes every exam season. Real unis don't lock library accounts that way.</p>
+      <p><strong>Rule:</strong> if a link is asking for your password, open the service in a new tab by typing the URL yourself. Never log in through an emailed link.</p>
+    </div>
+
+    <div class="threat c3">
+      <h2>3. Café Wi-Fi is fine for most things.</h2>
+      <p>HTTPS protects your traffic. A free VPN is mostly theatre. <strong>The actual risks</strong> on public Wi-Fi: someone shoulder-surfing your screen, or you joining a fake "FREE_WIFI" hotspot that proxies you.</p>
+      <p><strong>Rule:</strong> check the network name with the venue staff before connecting.</p>
+    </div>
+
+    <div class="threat c4">
+      <h2>4. "Easy money" job scams.</h2>
+      <p>"Pay $300 for the laptop, then we'll hire you remote." "Reship parcels and we'll Venmo you." Both are scams. The Australian Federal Police now lists student-targeted recruitment scams as one of the fastest-growing categories.</p>
+      <p><strong>Rule:</strong> a real employer never asks you to pay them, ever.</p>
+    </div>
+
+    <div class="threat c5 full">
+      <h2>5. Sextortion and intimate-image abuse.</h2>
+      <p>If someone is threatening to share intimate images of you — paying does <strong>not</strong> stop them. It funds the next demand. This is happening to a lot of students; you are not the only one.</p>
+      <p><strong>Right now:</strong> stop replying, screenshot everything, and contact the <strong>eSafety Commissioner</strong> at <strong>esafety.gov.au/report</strong>. They can have content removed and they handle reports confidentially. For immediate distress, call Lifeline on 13 11 14.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="help">
+      <strong>If something has already happened</strong> — report to ReportCyber.gov.au within 48 hours. Universities have free, confidential student-support services (UWA: Student Assist on 6488 2423). Don't sit on it.
+    </div>
+    <div class="cta">
+      Made by a student for students.<br>
+      CITS2006 Portfolio · 2026
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
